@@ -1,5 +1,29 @@
 //#include <SoftwareSerial.h>
 
+
+
+
+
+//READ THAT VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+
+
+
+
+//THIS IS THE GITHUB VERSION!!!! IM TOO SCARED TO RENAME THE FILE BUT THIS IS FOR GITHUB/GIT BASH! DO NOT!!! CHANGR ANYTHING!!!! GIT IS SCARY
+
+
+
+
+
+// READ THAT &^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+
+
+
+
 const int receiver = 26; // receives echo back, output, is trig
 const int echo = 25; // transmission of echo, input
 

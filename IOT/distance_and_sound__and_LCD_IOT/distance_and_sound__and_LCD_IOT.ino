@@ -1,5 +1,29 @@
 //#include <SoftwareSerial.h>
 
+
+
+
+
+//READ THAT VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+
+
+
+
+//THIS IS THE GITHUB VERSION!!!! IM TOO SCARED TO RENAME THE FILE BUT THIS IS FOR GITHUB/GIT BASH! DO NOT!!! CHANGR ANYTHING!!!! GIT IS SCARY
+
+
+
+
+
+// READ THAT &^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+
+
+
+
 /*
 LCD STUFF:
 GND = ground
@@ -24,41 +48,41 @@ rgb_lcd lcd;
 #define SCL_PIN 22
 
 #define SoundSensorPin 34  //this pin read the analog voltage from the sound level meter
-#define VREF 5.0           //voltage on AREF pin,default:operating voltage
-
-const int receiver = 26;  // receives echo back, output, is trig on the component itself
-const int echo = 25;      // transmission of echo, input
-
-unsigned long duration;
-float distInCm, distInInches, voltageValue, dbValue;  // first 2 for dist, last 2 for sound
-
-unsigned long previousMillis = 0;  // will store last time LED was updated
-unsigned long previousMillis2 = 0;  // will store last time LED was updated
-unsigned long currentMillis = 0;
-
-void setup() {
-  // put your setup code here, to run once:
-  //lcd.init;
-  //lcdInit();
-  lcd.begin(16, 2);
-
-  Serial.begin(115200);  // sets up sending and receiving pulses
-  pinMode(receiver, OUTPUT);
-  digitalWrite(receiver, LOW);
-
-  pinMode(echo, INPUT);
-}
-// imx9341 = microphone
-void loop() {
-  // put your main code here, to run repeatedly:
-  // call detection
-  currentMillis = millis();
-
-  SoundDetect();
-
-  if (currentMillis - previousMillis2 >= 100) {
-    // save the last time you blinked the LED
-    previousMillis2 = currentMillis;
+#define VREF 5.0           //voltage on AREF pin,default:operating voltage                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+const int receiver = 26;  // receives echo back, output, is trig on the component itself                                                                                                                                                                                        //alan was heore
+const int echo = 25;      // transmission of echo, input                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+unsigned long duration;                                                                                                                                                                                        //alan was heore
+float distInCm, distInInches, voltageValue, dbValue;  // first 2 for dist, last 2 for sound                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+unsigned long previousMillis = 0;  // will store last time LED was updated                                                                                                                                                                                        //alan was heore
+unsigned long previousMillis2 = 0;  // will store last time LED was updated                                                                                                                                                                                        //alan was heore
+unsigned long currentMillis = 0;                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+void setup() {                                                                                                                                                                                        //alan was heore
+  // put your setup code here, to run once:                                                                                                                                                                                        //alan was heore
+  //lcd.init;                                                                                                                                                                                        //alan was heore
+  //lcdInit();                                                                                                                                                                                        //alan was heore
+  lcd.begin(16, 2);                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+  Serial.begin(115200);  // sets up sending and receiving pulses                                                                                                                                                                                        //alan was heore
+  pinMode(receiver, OUTPUT);                                                                                                                                                                                        //alan was heore
+  digitalWrite(receiver, LOW);                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+  pinMode(echo, INPUT);                                                                                                                                                                                        //alan was heore
+}                                                                                                                                                                                        //alan was heore
+// imx9341 = microphone                                                                                                                                                                                        //alan was heore
+void loop() {                                                                                                                                                                                        //alan was heore
+  // put your main code here, to run repeatedly:                                                                                                                                                                                        //alan was heore
+  // call detection                                                                                                                                                                                        //alan was heore
+  currentMillis = millis();                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+  SoundDetect();                                                                                                                                                                                        //alan was heore
+                                                                                                                                                                                        //alan was heore
+  if (currentMillis - previousMillis2 >= 100) {                                                                                                                                                                                        //alan was heore
+    // save the last time you blinked the LED                                                                                                                                                                                        //alan was heore
+    previousMillis2 = currentMillis;                                                                                                                                                                                        //alan was heore
     DetectionDistance();
     
   }
