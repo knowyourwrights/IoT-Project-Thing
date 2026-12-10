@@ -78,7 +78,6 @@ void loop() {
   if (currentMillis - previousMillis2 >= 100) {
     previousMillis2 = currentMillis;
     DetectionDistance();
-    
   }
 
   if (currentMillis - previousMillis >= 500) {
@@ -92,9 +91,13 @@ void loop() {
 
     lcd.clear();
     lcd.setCursor(0, 0);
-    lcd.print("dB: "); //"dB: "
+    lcd.print("cm: "); //"dB: "
     lcd.setCursor(5, 0);
-    lcd.print(dbValue); //"dbValue"
+    lcd.print(distInCm); //"dbValue"
+    lcd.setCursor(0, 1);
+    lcd.print("dB: "); //"dB: "
+    lcd.setCursor(5, 1);
+    lcd.print(dbValue);
   }// end of interval 
 
  //printing distance detection
