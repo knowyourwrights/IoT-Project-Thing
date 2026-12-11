@@ -93,11 +93,27 @@ void loop() {
     lcd.setCursor(0, 0);
     lcd.print("cm: "); //"dB: "
     lcd.setCursor(5, 0);
-    lcd.print(distInCm); //"dbValue"
+    if (distInCm < 10)
+    {
+      lcd.print("Too close");
+    }
+    else
+    {
+      lcd.print(distInCm);
+    }
+    //lcd.print(distInCm); //"dbValue"
     lcd.setCursor(0, 1);
     lcd.print("dB: "); //"dB: "
     lcd.setCursor(5, 1);
-    lcd.print(dbValue);
+    if (dbValue > 100)
+    {
+      lcd.print("Too loud");
+    }
+    else
+    {
+      lcd.print(dbValue);
+    }
+    
   }// end of interval 
 
  //printing distance detection

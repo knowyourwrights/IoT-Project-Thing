@@ -97,8 +97,6 @@ void loop() {
   delayMicroseconds(10);
   digitalWrite(receiver, LOW);
 
-  
-
   //digitalWrite(echo, HIGH);
   //delayMicroseconds(1000);
   //digitalWrite(echo, LOW);
