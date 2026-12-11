@@ -26,6 +26,27 @@
 #include <WiFi.h>
 #include "secrets.h"
 #include "ThingSpeak.h" // always include thingspeak header file after other header files and custom macros
+#include <Wire.h>
+#include "rgb_lcd.h"
+
+rgb_lcd lcd;
+
+#define LCD_ADDR 0x3E
+#define SDA_PIN 21
+#define SCL_PIN 22
+
+#define SoundSensorPin 34  //this pin read the analog voltage from the sound level meter
+#define VREF 5.0           //voltage on AREF pin,default:operating voltage
+
+const int receiver = 26;  // receives echo back, output, is trig on the component itself
+const int echo = 25;      // transmission of echo, input
+
+unsigned long duration;
+float distInCm, distInInches, voltageValue, dbValue;  // first 2 for dist, last 2 for sound
+
+unsigned long previousMillis = 0;  // will store last time LED was updated 
+unsigned long previousMillis2 = 0;  // will store last time LED was updated
+unsigned long currentMillis = 0;
 
 char ssid[] = SECRET_SSID;   // your network SSID (name) 
 char pass[] = SECRET_PASS;   // your network password
@@ -38,13 +59,19 @@ const char * myWriteAPIKey = SECRET_WRITE_APIKEY;
 int number = 0;
 
 void setup() {
-  Serial.begin(115200);  //Initialize serial
+  Serial.begin(115200);  // sets up sending and receiving pulses
   while (!Serial) {
     ; // wait for serial port to connect. Needed for Leonardo native USB port only
   }
   
   WiFi.mode(WIFI_STA);   
   ThingSpeak.begin(client);  // Initialize ThingSpeak
+
+  lcd.begin(16, 2);
+  Serial.begin(115200);  // sets up sending and receiving pulses
+  pinMode(receiver, OUTPUT);
+  digitalWrite(receiver, LOW);
+  pinMode(echo, INPUT);
 }
 
 void loop() {
@@ -73,24 +100,79 @@ void loop() {
   
   // change the value
 
-  #define LCD_ADDR 0x3E
-  #define SDA_PIN 21
-  #define SCL_PIN 22
+  currentMillis = millis();
+  SoundDetect();
+  if (currentMillis - previousMillis2 >= 100) {
+    previousMillis2 = currentMillis;
+    DetectionDistance();
+  }
 
-  #define SoundSensorPin 34  //this pin read the analog voltage from the sound level meter
-  #define VREF 5.0           //voltage on AREF pin,default:operating voltage
+  if (currentMillis - previousMillis >= 500) {
+    // save the last time you blinked the LED
+    previousMillis = currentMillis;
+    lcd.setCursor(0, 0);  //reset cursor
+    //lcdSetCursor(0,0);
 
-  const int receiver = 26;  // receives echo back, output, is trig on the component itself
-  const int echo = 25;      // transmission of echo, input
 
-  unsigned long duration;
-  float distInCm, distInInches, voltageValue, dbValue;  // first 2 for dist, last 2 for sound
+    // print to lcd
 
-  Serial.begin(115200);  // sets up sending and receiving pulses
-  pinMode(receiver, OUTPUT);
-  digitalWrite(receiver, LOW);
-  pinMode(echo, INPUT);
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("cm: "); //"dB: "
+    lcd.setCursor(5, 0);
+    if (distInCm < 10)
+    {
+      lcd.print("Too close");
+    }
+    else
+    {
+      lcd.print(distInCm);
+    }
+    //lcd.print(distInCm); //"dbValue"
+    lcd.setCursor(0, 1);
+    lcd.print("dB: "); //"dB: "
+    lcd.setCursor(5, 1);
+    if (dbValue > 100)
+    {
+      lcd.print("Too loud");
+    }
+    else
+    {
+      lcd.print(dbValue);
+    }
+    
 
+  }// end of interval 
+  //printing distance detection
+    Serial.print(distInCm);
+    Serial.print("cm, ");
+    Serial.print(distInInches);
+    Serial.print("inches, ");
+    //Serial.println();
+
+    // print to lcd
+    /*
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("cm: " + distInCm);*/
+
+
+    //printing sound detection. may not be very sensitive to sound. will test
+    Serial.print("dB: ");
+    Serial.print(dbValue, 1);
+   // Serial.println();
+    Serial.println();
+
+  //delay(100); // consistent updating. set to 100 for the ideal
+  // output for the monitor. lcd slightly slower/has fade.
+
+  number = distInCm;
+
+  delay(5000);
+}
+
+void DetectionDistance()  // distance sensor
+{
   digitalWrite(receiver, LOW);
   delayMicroseconds(5);
   digitalWrite(receiver, HIGH);
@@ -101,9 +183,15 @@ void loop() {
   //delayMicroseconds(1000);
   //digitalWrite(echo, LOW);
 
-  duration = pulseIn(echo, HIGH);  // measures time signal pin is high
+ duration = pulseIn(echo, HIGH);  // measures time signal pin is high
   // divide by 2 otherwise time is doubled since signal only goes low when receiver retu
   distInCm = (duration / 2) / 29.1;
   distInInches = (duration / 2) / 74;
+}
 
-  delay(5000);
+void SoundDetect() {
+  voltageValue = (analogRead(SoundSensorPin) / 1024.0) * VREF;
+  dbValue = voltageValue * 50.0;  //convert voltage to decibel value
+}
+
+ 
