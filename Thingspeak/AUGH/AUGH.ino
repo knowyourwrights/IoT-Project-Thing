@@ -28,6 +28,7 @@
 #include "ThingSpeak.h" // always include thingspeak header file after other header files and custom macros
 #include <Wire.h>
 #include "rgb_lcd.h"
+#include "homepage.h"
 
 rgb_lcd lcd;
 
