@@ -3,6 +3,7 @@
 #include <NetworkClient.h>
 #include <WebServer.h>
 #include <ESPmDNS.h>
+#include "homepage.h"
 
 const char *ssid = "nokia";
 const char *password = "phoenixW(r)ifi";
@@ -13,7 +14,8 @@ const int led = 13;
 
 void handleRoot() {
   digitalWrite(led, 1);  
-  server.send(200, "text/plain", "hello from esp32!");  
+  String message = homePagePart1 + getTemp() + homePagePart2;
+  server.send(200, "text/html", message);  
   digitalWrite(led, 0);  
 }  
 
