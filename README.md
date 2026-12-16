@@ -1,3 +1,3 @@
 # IoT-Project-Thing
-huhhmmm im kind of evil this is my evil plan
-- add. tstuff
+- Includes LCD/microphone/ultrasonic sensor
+- Sound and distance are printed on the LCD
